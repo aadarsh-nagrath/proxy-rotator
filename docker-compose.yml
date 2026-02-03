@@ -1,0 +1,28 @@
+version: '3.8'
+
+services:
+  proxy-rotator:
+    build: .
+    container_name: proxy-rotator
+    restart: unless-stopped
+    ports:
+      - "8118:8118"   # HTTP proxy
+      - "9150:9050"   # SOCKS5 proxy (mapped to 9150 externally)
+    environment:
+      # IP rotation interval in seconds (default: 300 = 5 min)
+      - ROTATION_INTERVAL=300
+      # Optional Tor settings
+      # - MAX_CIRCUIT_DIRTINESS=600
+      # - NEW_CIRCUIT_PERIOD=30
+    healthcheck:
+      test: ["CMD", "curl", "--socks5", "localhost:9050", "--silent", "https://check.torproject.org/api/ip"]
+      interval: 60s
+      timeout: 15s
+      retries: 3
+      start_period: 30s
+    # Uncomment for persistent Tor data (faster restarts)
+    # volumes:
+    #   - tor-data:/var/lib/tor
+
+# volumes:
+#   tor-data:

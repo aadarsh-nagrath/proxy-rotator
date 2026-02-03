@@ -1,0 +1,30 @@
+# Tor Configuration for Proxy Rotator
+
+# SOCKS port for local connections
+SocksPort 0.0.0.0:9050
+
+# Control port for circuit renewal
+ControlPort 9051
+
+# Allow control commands without password (container-only)
+CookieAuthentication 0
+HashedControlPassword ""
+
+# Circuit settings
+MaxCircuitDirtiness 600
+NewCircuitPeriod 30
+
+# Data directory
+DataDirectory /var/lib/tor
+
+# Run as daemon (handled by entrypoint)
+RunAsDaemon 0
+
+# Log to stdout for Docker
+Log notice stdout
+
+# Disable strict nodes for better rotation
+StrictNodes 0
+
+# Exit policy - we're only using this as client
+ExitPolicy reject *:*
